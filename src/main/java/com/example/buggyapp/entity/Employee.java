@@ -3,7 +3,7 @@ package com.example.buggyapp.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "employees")
@@ -26,7 +26,7 @@ public class Employee {
 
     // BUG (#26): java.util.Date used instead of java.time.LocalDate / Instant.
     // Leads to timezone-dependent bugs and is mutable (not thread safe to share/return).
-    private Date joiningDate;
+    private LocalDateTime joiningDate;
 
     @ManyToOne(fetch = FetchType.EAGER) // BUG (#7): EAGER fetch on a to-one/collection heavy
     // relationship. When listing employees, this causes an N+1 query problem: one query for
